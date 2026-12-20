@@ -145,9 +145,9 @@ export function AboutSection() {
 
   return (
     <section id="main-content" tabIndex={-1} className="container mx-auto px-5 py-8 sm:px-6 sm:py-12 lg:py-14">
-      <div className="mx-auto grid grid-cols-1 max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-12">
+      <div className="mx-auto grid grid-cols-1 max-w-7xl items-start gap-10 lg:grid-cols-2 lg:gap-12">
         <div className="flex min-w-0 justify-center">
-          <div className="relative w-[calc(100%_-_1rem)] max-w-lg rotate-[-1deg] rounded-3xl border-[4px] border-black bg-white p-3 shadow-[-5px_5px_0px_0px_rgba(0,0,0,1)] transition-transform duration-300 sm:w-full sm:p-4 md:p-5 md:rotate-[-2deg] md:shadow-[-8px_8px_0px_0px_rgba(0,0,0,1)] lg:hover:rotate-[-6deg]">
+          <div className="relative w-[calc(100%_-_1rem)] max-w-md rotate-[-1deg] rounded-3xl border-[4px] border-black bg-white p-3 shadow-[-5px_5px_0px_0px_rgba(0,0,0,1)] transition-transform duration-300 sm:w-full sm:p-4 md:rotate-[-2deg] md:shadow-[-8px_8px_0px_0px_rgba(0,0,0,1)] lg:hover:rotate-[-6deg]">
             <div className="relative border-[3px] border-black rounded-2xl overflow-hidden bg-white">
               <div className="border-b-[3px] border-black bg-[#4ADE80] px-3 py-3 pr-20 sm:px-4 sm:pr-24">
                 <p className="text-2xl font-black leading-none sm:text-3xl md:text-4xl">ID CARD</p>
@@ -158,10 +158,10 @@ export function AboutSection() {
                 <span className="text-4xl sm:text-5xl md:text-6xl leading-none translate-y-[-2px]">☺</span>
               </div>
 
-              <div className="space-y-4 p-3 sm:p-4 md:p-5">
+              <div className="space-y-3 p-3 sm:p-4">
                 <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] items-start gap-2 sm:gap-3 md:gap-4">
                   <div>
-                    <div className="aspect-[3/4] rounded-2xl border-[4px] border-black bg-[#F3F0E9] overflow-hidden">
+                    <div className="aspect-square rounded-2xl border-[4px] border-black bg-[#F3F0E9] overflow-hidden">
                       <img src="/cat-avatar.png" alt="王明茹头像" width={1024} height={1024} className="w-full h-full object-cover object-center" />
                     </div>
                     <div className="mt-2 flex flex-wrap gap-1.5 sm:gap-2">
@@ -181,32 +181,16 @@ export function AboutSection() {
                     </div>
                     <div className="min-w-0 rounded-2xl border-[4px] border-black bg-[#E9D5FF] px-2 py-2 sm:px-3">
                       <p className="text-xs md:text-sm font-bold text-gray-700">ROLE</p>
-                      <p className="mt-1 break-words text-lg font-black leading-tight sm:text-xl md:text-3xl">产品经理实习生</p>
+                      <p className="mt-1 whitespace-nowrap text-lg font-black leading-tight sm:text-xl md:text-2xl">产品经理实习生</p>
                     </div>
                   </div>
                 </div>
 
                 <div className="space-y-2">
                   <p className="text-xs md:text-sm font-bold tracking-wide">MAJOR</p>
-                  <p className="break-all text-xl font-black leading-none sm:text-2xl md:text-4xl">软件工程 · 研一</p>
+                  <p className="break-all text-xl font-black leading-none sm:text-2xl md:text-3xl">软件工程 · 研一</p>
                 </div>
 
-                <div className="flex min-w-0 items-end justify-between gap-2 sm:gap-4">
-                  <div className="min-w-0 flex-1 rounded-2xl border-[4px] border-black bg-white px-3 py-4">
-                    <div className="h-10 rounded-lg border-[3px] border-black bg-white px-2 flex items-center justify-center overflow-hidden">
-                      <span className="whitespace-nowrap text-[clamp(0.48rem,2.3vw,1rem)] font-black uppercase leading-none tracking-wide">
-                        something for nothing
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex h-16 w-16 flex-shrink-0 rotate-[10deg] items-center justify-center rounded-full border-[4px] border-black bg-[#FB7185] sm:h-20 sm:w-20 md:h-24 md:w-24">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-black bg-[#86EFAC] text-center text-[8px] font-black leading-tight sm:h-14 sm:w-14 sm:text-[10px] md:h-16 md:w-16 md:text-xs">
-                      OFFICIAL
-                      <br />
-                      CREATIVE
-                    </span>
-                  </div>
-                </div>
               </div>
             </div>
           </div>

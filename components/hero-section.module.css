@@ -7,7 +7,7 @@
 .role { display: block; margin-top: 14px; font-size: clamp(23px,2.4vw,32px); letter-spacing: -.045em; line-height: 1.35; }
 .practice { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; margin-top: 14px; font-size: clamp(24px,2.7vw,36px); }
 .duration { display: inline-block; padding: 4px 12px; background: #2f81f7; color: white; transform: rotate(-2deg); box-shadow: 4px 4px 0 black; transition: transform .2s ease; }
-.description { max-width: 36em; margin: 22px 0 0; font-size: 15px; font-weight: 500; line-height: 1.85; color: #444; text-wrap: pretty; }
+.description { max-width: 36em; margin: 22px 0 0; font-size: 17px; font-weight: 500; line-height: 1.8; color: #444; text-wrap: pretty; }
 .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
 .actions a { height: 50px; min-width: 170px; border: 3px solid black; border-radius: 10px; font-size: 15px; font-weight: 700; box-shadow: 4px 4px 0 black; transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
 .actions a:first-child { box-shadow: 4px 4px 0 #2f81f7; }
