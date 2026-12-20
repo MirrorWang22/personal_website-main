@@ -11,12 +11,10 @@ export function HeroSection() {
         <div className={styles.copy}>
           <h1 className={styles.heading}>
             <span className={styles.intro}>我是<span className={styles.name}>王明茹</span>，</span>
-            <span className={styles.role}>AI Product Manager，</span>
-            <span className={styles.practice}>练习时长<span className={styles.duration}>两年半</span></span>
+            <span className={styles.practice}>正在寻找<span className={styles.duration}>AI 产品</span>方向的实习机会</span>
           </h1>
           <p className={styles.description}>
-            我具备产品设计、用户研究与 AI Agent 设计能力，期待未来能在AI产品经理方向深耕。
-            目前聚焦 AIGC、Agent 场景下的产品落地与数据驱动迭代。这个网页由我基于AIcoding制作。
+            上海大学软件工程专业研一学生，我具备从需求洞察、用户研究到功能设计、数据验证的完整产品思维，并独立用 AI Coding 从 0 到 1 落地了两个真实产品：学生知识问答系统、个人工作台 PWA。本站基于开源代码二次开发。
           </p>
           <div className={styles.actions}>
             <Button asChild className="bg-black text-white hover:bg-black/90">

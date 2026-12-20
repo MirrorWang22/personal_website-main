@@ -1,15 +1,17 @@
 "use client"
 
-import { User, Flag, Target, Pause, Play } from "lucide-react"
+import { User, Flag, Target, Pause, Play, GraduationCap, Check } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { RecentUpdates } from "@/components/recent-updates"
 import { useEffect, useState } from "react"
 
+const EMAIL = "1275708804@qq.com"
+
 const slogans = [
-  "something for nothing",
-  "每一个大多数人看起来轻易的选择，都让我很兴奋",
+  "把想法做成真正可用的产品",
   "不做简单复述，做真正有洞察的产品思考",
   "让 AI 产品既能落地，也能持续创造用户价值",
+  "从需求洞察到数据验证，走完产品的每一步",
 ]
 
 export function AboutSection() {
@@ -18,14 +20,27 @@ export function AboutSection() {
   const [activeSlogan, setActiveSlogan] = useState(0)
   const [typedText, setTypedText] = useState("")
   const [expandedProgressIndex, setExpandedProgressIndex] = useState<number | null>(null)
+  const [showEmail, setShowEmail] = useState(false)
+  const [copied, setCopied] = useState(false)
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1800)
+    } catch {
+      window.location.href = `mailto:${EMAIL}`
+    }
+  }
+
   const recentUpdates = [
     {
       title: "最近在读",
-      content: "《金字塔法则》",
+      content: "《启示录：打造用户喜爱的产品》",
     },
     {
       title: "最近在玩",
-      content: "燕云十六声",
+      content: "第五人格",
     },
     {
       title: "最近学习",
@@ -36,29 +51,32 @@ export function AboutSection() {
   const gameProgress = [
     {
       track: "main",
-      name: "卡塞尔学院AI硬件科技部",
-      brief: "产品经理实习生 | 用户研究与AI功能设计",
-      date: "2025.05 – 2025.08",
-      full: "背景：用户群体区分度不足，无法有效指导产品迭代，缺少会议等场景下的长文本信息分析工具。\n\n• 用户研究与需求挖掘： 基于JTBD理论，通过问卷调研、用户访谈和行为数据分析，细分5类用户群体，并从“人群画像”深化为“场景意图”，挖掘会议场景下的长文本信息分析需求。\n• 需求定义与功能设计：主导长文本翻译记录的AI分析功能设计。明确功能模型边界，定义了从发言人区分到会议进程划分再到to-do-list的工作流设计，制订Prompt 设计策略化，并最终交付AI需求PRD。\n• 数据集搭建与优化： 构建典型测试集，包含典型样本、base case与无关样本。制定包含“数据格式遵循率”、“区分准确性”等维度的评测标准。基于测试结果，优化提示词设计，降低模型成本。\n• 项目管理与协作：跟进产品开发与交付进度，确保版本按时高质量交付。",
+      label: "[项目]",
+      name: "学生知识问答系统",
+      brief: "产品负责人 | RAG 课程知识库问答产品",
+      date: "2026.07 – 2026.12",
+      full: "定位：教师上传 PPT/Word/PDF 建立课程知识库，学生提问获得带原文出处的回答，教师看板反向驱动教学。单班级（约 40 人）、无 GPU、模型能力全部走 API。\n\n• 需求洞察：调研教学场景，确立「高频问题看板」与「知识库缺口清单」两个差异化功能——前者用于补课、后者用于补资料，分开呈现、动作不同。\n• 学生侧设计：以帮助学生快速定位课件内容、辅助期末复习为出发点，回答可点出处看原文核对；三态反馈（有帮助/没帮助/资料里没有）作为数据闭环入口。\n• 产品落地：主导离线/在线双模式设计（本地 TF-IDF 兜底，配置 API 后切真实 LLM 与语义向量），支持多课程隔离、老师/学生双角色、错题库与多用户并发。\n\n成果：已开源至 GitHub，本地服务可运行，端到端自检与多用户并发验证通过。",
       icon: Flag,
       cardColor: "bg-[#2F81F7]",
     },
     {
       track: "side",
-      name: "东京交通厅",
-      date: "2024.06 – 2025.05",
-      brief: "项目负责人 | 设计城市智能分析系统",
-      full: "概述：城市治理中，针对海量视频数据处理效率低、噪音大、关键信息提取难等问题，设计城市大脑智能分析系统。\n\n• 训练数据优化：针对数据长尾场景下模型泛化能力差，通过案例分析，策略性应用多种方法扩充数据集。\n• 数据处理策略：发现数据不连续导致轨迹中断。创新性提出自然语言问题类比解决方案。\n• 数据处理模块：面对每日百万级的非结构化数据处理需求，设计并实施了分布式、多进程处理流水线。\n\n成果：识别准召率提升至90%以上，数据重建准确率达97%，支撑百万级数据并发处理，系统在多个城市落点试验。",
+      label: "[项目]",
+      name: "个人工作台 PWA",
+      date: "2026.08 – 2026.12",
+      brief: "独立设计 | 手机优先的极简个人管理平台",
+      full: "定位：面向手机场景的极简 PWA，左侧抽屉式目录，覆盖计划、记账、求职、阅读、健康、饮食、灵感、复盘 8 个模块。\n\n• 需求取舍：坚持「极简、手机优先」，砍掉花哨功能，只保留高频刚需；项目并入求职模块，侧栏精简为 8 项。\n• 功能设计：计划按天存储、未完成亮红点；阅读页接入微信读书划线金句每日轮换 + 专注计时器；复盘页只做任务完成率图表，避免过度设计。\n• 数据与技术决策：从 localStorage 升级到云服务实现多端同步；登录方式历经微信扫码、邮箱，最终定为手机号验证码，兼顾便捷与账号隔离。\n\n成果：已上线可访问，支持多端数据同步，开源至 GitHub。",
       icon: Target,
       cardColor: "bg-[#FF6B7A]",
     },
     {
       track: "main",
-      name: "高天原交通厅",
-      date: "2022.07 – 2022.09",
-      brief: "产品实习生 | 基于动态奖励的路径推荐策略",
-      full: "背景：传统路径推荐算法，无法理解用户多样化意图（时间、POI等），向相同起终点的大量用户推荐同质化路径。\n\n• 需求分析：问卷调研、访谈，分析不同用户群体对路径选择的隐性需求与偏好，洞察路径时间确定性需求。\n• 策略优化与设计：借鉴排序思想，设计了基于动态奖励的路径推荐策略。通过激励机制引导用户。\n• 数据驱动迭代：通过A/B测试验证策略效果，路网平均通行速度提升5%，用户平均出行时间缩短8%。",
-      icon: Flag,
+      label: "[教育]",
+      name: "上海大学 · 软件工程",
+      date: "2026.09 – 至今",
+      brief: "硕士研究生在读 | 研一",
+      full: "• 教育背景：上海大学 2026 级软件工程专业硕士研究生，系统学习软件工程与产品相关知识。\n• 能力积累：自学产品设计、用户研究与数据分析方法，熟练使用 Vibe Coding 完成产品从 0 到 1 的落地。\n• 求职方向：目标产品经理实习岗位，关注 AI 产品、AIGC 与 Agent 场景下的产品设计与落地。",
+      icon: GraduationCap,
       cardColor: "bg-[#22C55E]",
     },
   ]
@@ -144,33 +162,33 @@ export function AboutSection() {
                 <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] items-start gap-2 sm:gap-3 md:gap-4">
                   <div>
                     <div className="aspect-[3/4] rounded-2xl border-[4px] border-black bg-[#F3F0E9] overflow-hidden">
-                      <img src="/cat-avatar.png" alt="李嘉图头像" width={1024} height={1024} className="w-full h-full object-cover object-center" />
+                      <img src="/cat-avatar.png" alt="王明茹头像" width={1024} height={1024} className="w-full h-full object-cover object-center" />
                     </div>
                     <div className="mt-2 flex flex-wrap gap-1.5 sm:gap-2">
-                      <span className="rounded-xl border-[3px] border-black bg-[#60A5FA] px-1.5 py-1 text-[10px] font-black sm:px-2 sm:text-xs md:text-sm">1991.07.17</span>
-                      <span className="rounded-xl border-[3px] border-black bg-[#F472B6] px-1.5 py-1 text-[10px] font-black sm:px-2 sm:text-xs md:text-sm">东京</span>
+                      <span className="rounded-xl border-[3px] border-black bg-[#60A5FA] px-1.5 py-1 text-[10px] font-black sm:px-2 sm:text-xs md:text-sm">2003</span>
+                      <span className="rounded-xl border-[3px] border-black bg-[#F472B6] px-1.5 py-1 text-[10px] font-black sm:px-2 sm:text-xs md:text-sm">上海</span>
                     </div>
                   </div>
 
                   <div className="min-w-0 space-y-2 sm:space-y-3">
                     <div className="min-w-0 rounded-2xl border-[4px] border-black bg-[#FDE047] px-2 py-2 sm:px-3">
                       <p className="text-xs md:text-sm font-bold text-gray-700">NAME</p>
-                      <p className="mt-1 text-2xl font-black leading-none sm:text-3xl md:text-4xl">李嘉图</p>
+                      <p className="mt-1 text-2xl font-black leading-none sm:text-3xl md:text-4xl">王明茹</p>
                     </div>
                     <div className="min-w-0 rounded-2xl border-[4px] border-black bg-[#DBEAFE] px-2 py-2 sm:px-3">
                       <p className="text-xs md:text-sm font-bold text-gray-700">COLLEGE</p>
-                      <p className="mt-1 break-words text-lg font-black leading-tight sm:text-xl md:text-3xl">卡塞尔学院</p>
+                      <p className="mt-1 break-words text-lg font-black leading-tight sm:text-xl md:text-3xl">上海大学</p>
                     </div>
                     <div className="min-w-0 rounded-2xl border-[4px] border-black bg-[#E9D5FF] px-2 py-2 sm:px-3">
                       <p className="text-xs md:text-sm font-bold text-gray-700">ROLE</p>
-                      <p className="mt-1 break-words text-lg font-black leading-tight sm:text-xl md:text-3xl">AI产品经理</p>
+                      <p className="mt-1 break-words text-lg font-black leading-tight sm:text-xl md:text-3xl">产品经理实习生</p>
                     </div>
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <p className="text-xs md:text-sm font-bold tracking-wide">ID NO.</p>
-                  <p className="break-all text-xl font-black leading-none sm:text-2xl md:text-4xl">AI071721S</p>
+                  <p className="text-xs md:text-sm font-bold tracking-wide">MAJOR</p>
+                  <p className="break-all text-xl font-black leading-none sm:text-2xl md:text-4xl">软件工程 · 研一</p>
                 </div>
 
                 <div className="flex min-w-0 items-end justify-between gap-2 sm:gap-4">
@@ -202,8 +220,8 @@ export function AboutSection() {
               </span>
             </h1>
             <p className="text-gray-600 text-base md:text-lg leading-relaxed">
-              卡塞尔学院智能科学系S级学生。具备用户研究、需求分析、
-              Agent 设计与数据分析能力，能够推动项目从 0 到 1 落地。
+              上海大学软件工程专业研一，产品经理方向求职者。具备需求洞察、用户研究、
+              AI 产品设计能力与数据驱动思维，能独立推动产品从 0 到 1 落地。
             </p>
           </div>
 
@@ -211,10 +229,10 @@ export function AboutSection() {
             <div className="flex gap-4 items-start">
               <div className="w-5 h-5 bg-[#6366F1] border-2 border-black rounded-[5px] flex-shrink-0 mt-1"></div>
               <div>
-                <h3 className="text-lg md:text-xl font-bold mb-2">工具与方法能力</h3>
+                <h3 className="text-lg md:text-xl font-bold mb-2">产品与工具能力</h3>
                 <p className="text-gray-600 text-sm md:text-base">
-                  熟悉 Axure、Figma，掌握 Python、SQL、Excel数据分析；掌握用户研究方法、Prompt Engineering
-                  及AI工作流。
+                  掌握用户研究、需求分析与 PRD 撰写；熟悉墨刀原型设计；
+                  具备 Vibe Coding 能力，能用 Python、SQL 与 AI 工具快速验证产品想法。
                 </p>
               </div>
             </div>
@@ -224,19 +242,38 @@ export function AboutSection() {
               <div>
                 <h3 className="text-lg md:text-xl font-bold mb-2">学习与项目能力</h3>
                 <p className="text-gray-600 text-sm md:text-base">
-                  深度关注 AIGC、Agent 等AI相关技术，具备敏捷协作经验；曾获优秀学生奖学金、
-                  学院奖学金及美国大学生数学建模竞赛 H 奖。
+                  深度关注 AIGC、RAG 与 Agent 等 AI 产品场景，独立完成两个真实产品并开源至 GitHub；
+                  具备从调研、设计到上线迭代的全流程实践与敏捷协作经验。
                 </p>
               </div>
             </div>
           </div>
 
-          <Button asChild className="bg-[#0B0B0B] text-white hover:bg-black/90 rounded-lg py-5 px-8 md:py-[22px] md:px-[62px] text-base md:text-lg font-semibold h-auto w-full sm:w-auto sm:min-w-[240px]">
-            <a href="mailto:ricardo@example.com">
+          <div className="relative w-full sm:w-auto sm:min-w-[240px]">
+            <Button
+              type="button"
+              onClick={() => setShowEmail((v) => !v)}
+              aria-expanded={showEmail}
+              className="bg-[#0B0B0B] text-white hover:bg-black/90 rounded-lg py-5 px-8 md:py-[22px] md:px-[62px] text-base md:text-lg font-semibold h-auto w-full sm:w-auto"
+            >
               <User className="w-5 h-5" />
               邮件联系
-            </a>
-          </Button>
+            </Button>
+            {showEmail && (
+              <div className="absolute left-1/2 top-full z-20 mt-3 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-xl border-[3px] border-black bg-white px-3 py-2.5 shadow-[4px_4px_0_0_rgba(0,0,0,1)]">
+                <p className="mb-1.5 text-[10px] font-bold tracking-wide text-gray-500">邮箱 / EMAIL</p>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="flex items-center gap-2 text-sm font-bold text-[#0B0B0B] hover:underline sm:text-base"
+                  aria-label="复制邮箱号"
+                >
+                  <span className="whitespace-nowrap">{EMAIL}</span>
+                  {copied ? <Check className="h-4 w-4 flex-shrink-0 text-[#22C55E]" /> : <span className="flex-shrink-0 rounded border-2 border-black bg-[#FFC224] px-1.5 text-[10px] leading-5">复制</span>}
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
@@ -258,9 +295,9 @@ export function AboutSection() {
 
       <div className="mx-auto mt-20 w-full max-w-7xl md:mt-24">
         <h3 className="mb-8 text-center text-2xl font-black leading-relaxed md:mb-10 md:text-4xl">
-          地球Online
+          我的
           <span className="mt-2 block rotate-[-2deg] border-[3px] border-black bg-[#FF6B7A] px-3 py-1 shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] transition-transform duration-300 hover:rotate-[-7deg] sm:ml-2 sm:mt-0 sm:inline-block">
-            开放游戏进度
+            经历时间线
           </span>
         </h3>
 
@@ -268,13 +305,8 @@ export function AboutSection() {
           <div className="absolute inset-0 opacity-40 [background-size:24px_24px] [background-image:linear-gradient(to_right,#cfcfcf_1px,transparent_1px),linear-gradient(to_bottom,#cfcfcf_1px,transparent_1px)]" />
           <div className="hidden md:block absolute top-5 bottom-5 left-1/2 -translate-x-1/2 border-l-[3px] border-dashed border-black" />
 
-          <div className="relative grid grid-cols-1 md:grid-cols-[1fr_1fr] gap-3 md:gap-10 mb-6 md:mb-8">
-            <div className="flex justify-center md:justify-start">
-              <span className="inline-block bg-white border-[3px] border-black px-4 py-1 font-bold rotate-[-1deg] shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">实习经历</span>
-            </div>
-            <div className="flex justify-center md:justify-end">
-              <span className="inline-block bg-white border-[3px] border-black px-4 py-1 font-bold rotate-[1deg] shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">项目经历</span>
-            </div>
+          <div className="relative flex justify-center mb-6 md:mb-8">
+            <span className="inline-block bg-white border-[3px] border-black px-4 py-1 font-bold rotate-[1deg] shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">项目经历</span>
           </div>
 
           <div className="relative space-y-5 md:space-y-6">
@@ -301,7 +333,7 @@ export function AboutSection() {
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2 mb-1.5">
                               <span className="inline-block shrink-0 whitespace-nowrap bg-black text-white text-xs md:text-sm font-bold px-1.5 py-0.5 rounded-[5px] leading-none">
-                                {isLeft ? "[实习]" : "[项目]"}
+                                {item.label}
                               </span>
                               <span className="text-base md:text-xl font-black">{item.name}</span>
                             </div>
@@ -334,7 +366,7 @@ export function AboutSection() {
                               </span>
                               <div className="min-w-0 flex-1">
                                 <div className="flex items-center gap-2 mb-1.5">
-                                  <span className="inline-block shrink-0 whitespace-nowrap bg-black text-white text-sm font-bold px-1.5 py-0.5 rounded-[5px] leading-none">[实习]</span>
+                                  <span className="inline-block shrink-0 whitespace-nowrap bg-black text-white text-sm font-bold px-1.5 py-0.5 rounded-[5px] leading-none">{item.label}</span>
                                   <span className="break-words text-xl font-black leading-tight lg:text-2xl">{item.name}</span>
                                 </div>
                                 <p className="text-lg font-bold leading-snug">{item.date}</p>
@@ -369,7 +401,7 @@ export function AboutSection() {
                               </span>
                               <div className="min-w-0 flex-1">
                                 <div className="flex items-center gap-2 mb-1.5">
-                                  <span className="inline-block shrink-0 whitespace-nowrap bg-black text-white text-sm font-bold px-1.5 py-0.5 rounded-[5px] leading-none">[项目]</span>
+                                  <span className="inline-block shrink-0 whitespace-nowrap bg-black text-white text-sm font-bold px-1.5 py-0.5 rounded-[5px] leading-none">{item.label}</span>
                                   <span className="break-words text-xl font-black leading-tight lg:text-2xl">{item.name}</span>
                                 </div>
                                 <p className="text-lg font-bold leading-snug">{item.date}</p>
