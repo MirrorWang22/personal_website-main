@@ -1,18 +1,18 @@
-.hero { max-width: 1280px; margin: auto; padding: clamp(40px, 6vw, 86px) 28px 64px; }
+.hero { max-width: 1280px; margin: auto; padding: clamp(24px, 3vw, 44px) 28px 40px; }
 .layout { display: grid; grid-template-columns: minmax(0,1.22fr) minmax(0,1fr); align-items: center; gap: clamp(36px,6vw,86px); }
 .copy { min-width: 0; }
 .heading { margin: 0; font-weight: 800; letter-spacing: -.045em; line-height: 1.25; }
-.intro { display: block; font-size: clamp(42px,4.8vw,68px); }
+.intro { display: block; font-size: clamp(38px,4.2vw,58px); }
 .name { display: inline-block; padding: 2px 13px 6px; margin: 0 5px 0 12px; color: white; background: #ff6b7a; transform: rotate(-2deg); box-shadow: 5px 5px 0 #000; transition: transform .2s ease; }
-.role { display: block; margin-top: 20px; font-size: clamp(25px,2.7vw,38px); letter-spacing: -.045em; line-height: 1.35; }
-.practice { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 18px; font-size: clamp(27px,3.1vw,42px); }
+.role { display: block; margin-top: 14px; font-size: clamp(23px,2.4vw,32px); letter-spacing: -.045em; line-height: 1.35; }
+.practice { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; margin-top: 14px; font-size: clamp(24px,2.7vw,36px); }
 .duration { display: inline-block; padding: 4px 12px; background: #2f81f7; color: white; transform: rotate(-2deg); box-shadow: 4px 4px 0 black; transition: transform .2s ease; }
-.description { max-width: 36em; margin: 30px 0 0; font-size: 16px; font-weight: 500; line-height: 1.95; color: #444; text-wrap: pretty; }
-.actions { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 30px; }
-.actions a { height: 56px; min-width: 180px; border: 3px solid black; border-radius: 10px; font-size: 16px; font-weight: 700; box-shadow: 4px 4px 0 black; transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
+.description { max-width: 36em; margin: 22px 0 0; font-size: 15px; font-weight: 500; line-height: 1.85; color: #444; text-wrap: pretty; }
+.actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+.actions a { height: 50px; min-width: 170px; border: 3px solid black; border-radius: 10px; font-size: 15px; font-weight: 700; box-shadow: 4px 4px 0 black; transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
 .actions a:first-child { box-shadow: 4px 4px 0 #2f81f7; }
 .actions a:active { transform: translate(4px,4px); box-shadow: 0 0 0 black; }
-.art { position: relative; isolation: isolate; min-width: 0; margin: 24px 12px 24px 0; }
+.art { position: relative; isolation: isolate; min-width: 0; width: min(100%, 420px); justify-self: center; margin: 12px 12px 12px 0; }
 .art::before { content: ""; position: absolute; inset: -18px 12px 18px -12px; z-index: -1; background: #dbeafe; border: 3px solid black; border-radius: 26px; transform: rotate(-6deg); }
 .frame { position: relative; width: 100%; aspect-ratio: 1; border: 4px solid black; border-radius: 24px; overflow: hidden; background: #f6df31; box-shadow: 8px 8px 0 black; transform: rotate(2deg); transition: transform .3s ease; }
 .frame img { object-fit: contain; }
@@ -25,9 +25,9 @@
   .actions a:active { transform: translate(4px,4px); }
 }
 @media (max-width: 1000px) {
-  .layout { gap: 35px; }
-  .role { font-size: clamp(24px,3vw,32px); }
-  .intro { font-size: 48px; }
+  .layout { gap: 28px; }
+  .role { font-size: clamp(22px,2.8vw,30px); }
+  .intro { font-size: clamp(38px,4.4vw,48px); }
   .actions { gap: 14px; }
   .actions a { min-width: 150px; padding-inline: 20px; }
 }

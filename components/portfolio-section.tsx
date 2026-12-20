@@ -47,9 +47,9 @@ export function PortfolioSection() {
   ]
 
   return (
-    <section id="main-content" tabIndex={-1} className="container mx-auto px-5 py-10 sm:px-6 sm:py-16 md:py-24">
+    <section id="main-content" tabIndex={-1} className="container mx-auto px-5 py-8 sm:px-6 sm:py-12 md:py-16">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-12">
+        <div className="text-center mb-8 md:mb-10">
           <h1 className="mb-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-3 text-3xl font-bold md:text-4xl lg:text-5xl">
             <span>我的</span>
             <span className="inline-block rotate-[-2deg] border-[3px] border-black bg-[#FFC224] px-3 py-1 text-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-transform duration-300 hover:rotate-[-7deg]">

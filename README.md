@@ -8,3 +8,6 @@
 
 - 邮箱：1275708804@qq.com
 - GitHub：https://github.com/MirrorWang22
+
+运行
+npm run start

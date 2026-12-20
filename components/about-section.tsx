@@ -144,8 +144,8 @@ export function AboutSection() {
   }
 
   return (
-    <section id="main-content" tabIndex={-1} className="container mx-auto px-5 py-10 sm:px-6 sm:py-16 lg:py-20">
-      <div className="mx-auto grid grid-cols-1 max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <section id="main-content" tabIndex={-1} className="container mx-auto px-5 py-8 sm:px-6 sm:py-12 lg:py-14">
+      <div className="mx-auto grid grid-cols-1 max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-12">
         <div className="flex min-w-0 justify-center">
           <div className="relative w-[calc(100%_-_1rem)] max-w-lg rotate-[-1deg] rounded-3xl border-[4px] border-black bg-white p-3 shadow-[-5px_5px_0px_0px_rgba(0,0,0,1)] transition-transform duration-300 sm:w-full sm:p-4 md:p-5 md:rotate-[-2deg] md:shadow-[-8px_8px_0px_0px_rgba(0,0,0,1)] lg:hover:rotate-[-6deg]">
             <div className="relative border-[3px] border-black rounded-2xl overflow-hidden bg-white">
@@ -277,7 +277,7 @@ export function AboutSection() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto mt-20 md:mt-28 flex justify-center">
+      <div className="max-w-7xl mx-auto mt-14 md:mt-16 flex justify-center">
         <div className="quote-panel">
           <div className="absolute -top-4 left-6 bg-white border-[3px] border-black px-3 py-1 text-sm md:text-base font-bold uppercase tracking-wide">
             words
@@ -293,7 +293,7 @@ export function AboutSection() {
 
       <RecentUpdates items={recentUpdates} />
 
-      <div className="mx-auto mt-20 w-full max-w-7xl md:mt-24">
+      <div className="mx-auto mt-14 w-full max-w-7xl md:mt-16">
         <h3 className="mb-8 text-center text-2xl font-black leading-relaxed md:mb-10 md:text-4xl">
           我的
           <span className="mt-2 block rotate-[-2deg] border-[3px] border-black bg-[#FF6B7A] px-3 py-1 shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] transition-transform duration-300 hover:rotate-[-7deg] sm:ml-2 sm:mt-0 sm:inline-block">
