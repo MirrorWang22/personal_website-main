@@ -15,3 +15,8 @@ node_modules/
 # Build backup / cache
 .next-old-*/
 *.tsbuildinfo
+
+# EdgeOne deploy artifacts
+.edgeone/
+out/
+.env
