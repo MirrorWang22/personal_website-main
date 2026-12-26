@@ -11,3 +11,7 @@ node_modules/
 .DS_Store
 # Local reference originals (not published)
 .private-assets/
+
+# Build backup / cache
+.next-old-*/
+*.tsbuildinfo

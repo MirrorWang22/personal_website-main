@@ -19,7 +19,7 @@ export function AboutSection() {
   const [reducedMotion, setReducedMotion] = useState(false)
   const [activeSlogan, setActiveSlogan] = useState(0)
   const [typedText, setTypedText] = useState("")
-  const [expandedProgressIndex, setExpandedProgressIndex] = useState<number | null>(null)
+  const [expandedProgress, setExpandedProgress] = useState<number[]>([])
   const [showEmail, setShowEmail] = useState(false)
   const [copied, setCopied] = useState(false)
 
@@ -55,7 +55,7 @@ export function AboutSection() {
       name: "学生知识问答系统",
       brief: "产品负责人 | RAG 课程知识库问答产品",
       date: "2026.07 – 2026.12",
-      full: "定位：教师上传 PPT/Word/PDF 建立课程知识库，学生提问获得带原文出处的回答，教师看板反向驱动教学。单班级（约 40 人）、无 GPU、模型能力全部走 API。\n\n• 需求洞察：调研教学场景，确立「高频问题看板」与「知识库缺口清单」两个差异化功能——前者用于补课、后者用于补资料，分开呈现、动作不同。\n• 学生侧设计：以帮助学生快速定位课件内容、辅助期末复习为出发点，回答可点出处看原文核对；三态反馈（有帮助/没帮助/资料里没有）作为数据闭环入口。\n• 产品落地：主导离线/在线双模式设计（本地 TF-IDF 兜底，配置 API 后切真实 LLM 与语义向量），支持多课程隔离、老师/学生双角色、错题库与多用户并发。\n\n成果：已开源至 GitHub，本地服务可运行，端到端自检与多用户并发验证通过。",
+      full: "面向教师自有课件的双端答疑工具：学生端模型只基于课件作答、答案附出处，未覆盖则拒答；教师端看高频问题与资料缺口，反向支撑教学。\n\n• 需求来源：自有课件在搜题软件与通用大模型中查不到或答错；竞品缺教师端统计，遂定「学生带出处提问 + 教师看学情」双端定位。\n• 需求取舍：区分「没听懂」与「未覆盖」，教师端聚焦高频问题看板 + 资料缺口清单；先跑通主干、砍掉排行榜，明确「附出处作答、未覆盖拒答」。\n• 方案落地：AI 出调研、PRD、流程图、原型说明、RAG 需求 5 份初稿，我删改定稿并把关取舍与迭代；按我定的标准完成 50 项主流程核对后交付原型。\n\n成果：已开源至 GitHub，本地服务可一键运行。",
       icon: Flag,
       cardColor: "bg-[#2F81F7]",
     },
@@ -65,7 +65,7 @@ export function AboutSection() {
       name: "个人工作台 PWA",
       date: "2026.08 – 2026.12",
       brief: "独立设计 | 手机优先的极简个人管理平台",
-      full: "定位：面向手机场景的极简 PWA，左侧抽屉式目录，覆盖计划、记账、求职、阅读、健康、饮食、灵感、复盘 8 个模块。\n\n• 需求取舍：坚持「极简、手机优先」，砍掉花哨功能，只保留高频刚需；项目并入求职模块，侧栏精简为 8 项。\n• 功能设计：计划按天存储、未完成亮红点；阅读页接入微信读书划线金句每日轮换 + 专注计时器；复盘页只做任务完成率图表，避免过度设计。\n• 数据与技术决策：从 localStorage 升级到云服务实现多端同步；登录方式历经微信扫码、邮箱，最终定为手机号验证码，兼顾便捷与账号隔离。\n\n成果：已上线可访问，支持多端数据同步，开源至 GitHub。",
+      full: "面向手机端的个人记录与复盘工具：手机优先、极简、支持云同步，8 个模块覆盖计划、记账、健康、阅读等日常记录。\n\n• 需求与优先级：按「先跑通核心流程、降低录入成本」收敛成 8 个模块；砍掉论文可视化等低频功能，换成每日内容自动推送，登录定为手机号验证码。\n• 方案落地：按「敲定需求 → 可运行版本 → 真机测试 → 即时调整」闭环推进，我负责需求判断、取舍与验收；据真机反馈把抽屉导航改为菜单页 + 全屏详情，侧栏收窄至 1/3。\n• 验收与结果：8 个核心模块、打卡日历、复盘图表、专注计时全部跑通，以 PWA 上线，可直接安装到手机桌面。\n\n成果：已上线可访问，开源至 GitHub。",
       icon: Target,
       cardColor: "bg-[#FF6B7A]",
     },
@@ -139,6 +139,49 @@ export function AboutSection() {
             </p>
           )
         })}
+      </div>
+    )
+  }
+
+  // 移动端单列：一次只展开一张；桌面端两列并行：每张可独立展开/收起
+  const toggleMobile = (index: number) => {
+    setExpandedProgress((prev) => (prev[prev.length - 1] === index ? [] : [index]))
+  }
+  const toggleDesktop = (index: number) => {
+    setExpandedProgress((prev) => (prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]))
+  }
+  const isExpandedMobile = (index: number) => expandedProgress[expandedProgress.length - 1] === index
+  const isExpandedDesktop = (index: number) => expandedProgress.includes(index)
+
+  const renderDesktopCard = (item: (typeof gameProgress)[number], index: number, side: "left" | "right" | "full") => {
+    const Icon = item.icon
+    const isExpanded = isExpandedDesktop(index)
+    const marginClass = side === "left" ? "mr-6" : side === "right" ? "ml-6" : ""
+
+    return (
+      <div className={`relative min-w-0 ${marginClass}`}>
+        <div className={`absolute inset-0 translate-x-[7px] translate-y-[7px] rounded-2xl border-[3px] border-black ${item.cardColor}`} />
+        <button
+          type="button"
+          aria-expanded={isExpanded}
+          onClick={() => toggleDesktop(index)}
+          className="experience-toggle relative w-full bg-white border-[3px] border-black rounded-2xl px-4 py-3 text-left cursor-pointer"
+        >
+          <div className="flex items-start gap-3">
+            <span className={`w-11 h-11 rounded-xl border-[3px] border-black ${item.cardColor} flex items-center justify-center flex-shrink-0`}>
+              <Icon className="w-5 h-5" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2 mb-1.5">
+                <span className="inline-block shrink-0 whitespace-nowrap bg-black text-white text-sm font-bold px-1.5 py-0.5 rounded-[5px] leading-none">{item.label}</span>
+                <span className="break-words text-xl font-black leading-tight lg:text-2xl">{item.name}</span>
+              </div>
+              <p className="text-lg font-bold leading-snug">{item.date}</p>
+              <p className="text-lg font-bold leading-snug">{item.brief}</p>
+              {isExpanded && renderProgressDetail(item.full, "text-base")}
+            </div>
+          </div>
+        </button>
       </div>
     )
   }
@@ -293,116 +336,61 @@ export function AboutSection() {
             <span className="inline-block bg-white border-[3px] border-black px-4 py-1 font-bold rotate-[1deg] shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">项目经历</span>
           </div>
 
-          <div className="relative space-y-5 md:space-y-6">
-            {gameProgress.map((item, index) => {
-              const Icon = item.icon
-              const isLeft = item.track === "main"
-              const isExpanded = expandedProgressIndex === index
+          <div className="relative">
+            {/* 移动端：单列上下排列，一次只展开一张 */}
+            <div className="space-y-5 md:hidden">
+              {gameProgress.map((item, index) => {
+                const Icon = item.icon
+                const isExpanded = isExpandedMobile(index)
 
-              return (
-                <div key={`${item.date}-${index}`} className="relative">
-                  <div className="md:hidden">
-                    <div className="relative">
-                      <div className={`absolute inset-0 translate-x-[6px] translate-y-[6px] rounded-2xl border-[3px] border-black ${item.cardColor}`} />
-                      <button
-                        type="button"
-                        aria-expanded={isExpanded}
-                        onClick={() => setExpandedProgressIndex(isExpanded ? null : index)}
-                        className="experience-toggle relative w-full bg-white border-[3px] border-black rounded-2xl px-4 py-3 text-left cursor-pointer"
-                      >
-                        <div className="flex items-start gap-3">
-                          <span className={`w-10 h-10 rounded-xl border-[3px] border-black ${item.cardColor} flex items-center justify-center flex-shrink-0`}>
-                            <Icon className="w-5 h-5" />
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-2 mb-1.5">
-                              <span className="inline-block shrink-0 whitespace-nowrap bg-black text-white text-xs md:text-sm font-bold px-1.5 py-0.5 rounded-[5px] leading-none">
-                                {item.label}
-                              </span>
-                              <span className="text-base md:text-xl font-black">{item.name}</span>
-                            </div>
-                            <p className="text-base md:text-lg font-bold leading-snug">{item.date}</p>
-                            <p className="text-base md:text-lg font-bold leading-snug">{item.brief}</p>
-                            {isExpanded && renderProgressDetail(item.full, "text-sm md:text-base")}
+                return (
+                  <div key={`${item.date}-${index}`} className="relative">
+                    <div className={`absolute inset-0 translate-x-[6px] translate-y-[6px] rounded-2xl border-[3px] border-black ${item.cardColor}`} />
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() => toggleMobile(index)}
+                      className="experience-toggle relative w-full bg-white border-[3px] border-black rounded-2xl px-4 py-3 text-left cursor-pointer"
+                    >
+                      <div className="flex items-start gap-3">
+                        <span className={`w-10 h-10 rounded-xl border-[3px] border-black ${item.cardColor} flex items-center justify-center flex-shrink-0`}>
+                          <Icon className="w-5 h-5" />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-2 mb-1.5">
+                            <span className="inline-block shrink-0 whitespace-nowrap bg-black text-white text-xs font-bold px-1.5 py-0.5 rounded-[5px] leading-none">
+                              {item.label}
+                            </span>
+                            <span className="text-base font-black">{item.name}</span>
                           </div>
+                          <p className="text-base font-bold leading-snug">{item.date}</p>
+                          <p className="text-base font-bold leading-snug">{item.brief}</p>
+                          {isExpanded && renderProgressDetail(item.full, "text-sm")}
                         </div>
-                      </button>
-                    </div>
+                      </div>
+                    </button>
                     <div className="mt-2 flex justify-center">
                       <span className="w-3.5 h-3.5 rounded-full border-[2px] border-black bg-white" />
                     </div>
                   </div>
+                )
+              })}
+            </div>
 
-                  <div className="hidden md:grid md:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)] md:items-start">
-                    <div className="min-w-0">
-                      {isLeft ? (
-                        <div className="md:mr-6 relative">
-                          <div className={`absolute inset-0 translate-x-[7px] translate-y-[7px] rounded-2xl border-[3px] border-black ${item.cardColor}`} />
-                          <button
-                            type="button"
-                            aria-expanded={isExpanded}
-                            onClick={() => setExpandedProgressIndex(isExpanded ? null : index)}
-                            className="experience-toggle relative w-full bg-white border-[3px] border-black rounded-2xl px-4 py-3 text-left cursor-pointer"
-                          >
-                            <div className="flex items-start gap-3">
-                              <span className={`w-11 h-11 rounded-xl border-[3px] border-black ${item.cardColor} flex items-center justify-center flex-shrink-0`}>
-                                <Icon className="w-5 h-5" />
-                              </span>
-                              <div className="min-w-0 flex-1">
-                                <div className="flex items-center gap-2 mb-1.5">
-                                  <span className="inline-block shrink-0 whitespace-nowrap bg-black text-white text-sm font-bold px-1.5 py-0.5 rounded-[5px] leading-none">{item.label}</span>
-                                  <span className="break-words text-xl font-black leading-tight lg:text-2xl">{item.name}</span>
-                                </div>
-                                <p className="text-lg font-bold leading-snug">{item.date}</p>
-                                <p className="text-lg font-bold leading-snug">{item.brief}</p>
-                                {isExpanded && renderProgressDetail(item.full, "text-base")}
-                              </div>
-                            </div>
-                          </button>
-                        </div>
-                      ) : (
-                        <div />
-                      )}
-                    </div>
-
-                    <div className="flex justify-center pt-3">
-                      <span className="w-5 h-5 rounded-full border-[3px] border-black bg-white z-10" />
-                    </div>
-
-                    <div className="min-w-0">
-                      {!isLeft ? (
-                        <div className="md:ml-6 relative">
-                          <div className={`absolute inset-0 translate-x-[7px] translate-y-[7px] rounded-2xl border-[3px] border-black ${item.cardColor}`} />
-                          <button
-                            type="button"
-                            aria-expanded={isExpanded}
-                            onClick={() => setExpandedProgressIndex(isExpanded ? null : index)}
-                            className="experience-toggle relative w-full bg-white border-[3px] border-black rounded-2xl px-4 py-3 text-left cursor-pointer"
-                          >
-                            <div className="flex items-start gap-3">
-                              <span className={`w-11 h-11 rounded-xl border-[3px] border-black ${item.cardColor} flex items-center justify-center flex-shrink-0`}>
-                                <Icon className="w-5 h-5" />
-                              </span>
-                              <div className="min-w-0 flex-1">
-                                <div className="flex items-center gap-2 mb-1.5">
-                                  <span className="inline-block shrink-0 whitespace-nowrap bg-black text-white text-sm font-bold px-1.5 py-0.5 rounded-[5px] leading-none">{item.label}</span>
-                                  <span className="break-words text-xl font-black leading-tight lg:text-2xl">{item.name}</span>
-                                </div>
-                                <p className="text-lg font-bold leading-snug">{item.date}</p>
-                                <p className="text-lg font-bold leading-snug">{item.brief}</p>
-                                {isExpanded && renderProgressDetail(item.full, "text-base")}
-                              </div>
-                            </div>
-                          </button>
-                        </div>
-                      ) : (
-                        <div />
-                      )}
-                    </div>
-                  </div>
+            {/* 桌面端：两张项目卡片左右并行、可同时展开；教育背景通栏在下方 */}
+            <div className="hidden md:block">
+              <div className="grid grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)] items-start">
+                {renderDesktopCard(gameProgress[0], 0, "left")}
+                <div className="flex justify-center pt-3">
+                  <span className="h-5 w-5 rounded-full border-[3px] border-black bg-white z-10" />
                 </div>
-              )
-            })}
+                {renderDesktopCard(gameProgress[1], 1, "right")}
+              </div>
+              <div className="mt-6 flex flex-col items-center gap-3">
+                <span className="h-5 w-5 rounded-full border-[3px] border-black bg-white z-10" />
+                <div className="w-full">{renderDesktopCard(gameProgress[2], 2, "full")}</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -1,6 +1,14 @@
 import Image from "next/image"
 import { ProjectCarousel, type CarouselSlide } from "@/components/project-carousel"
 
+const qaSlides: CarouselSlide[] = [
+  { src: "/qa/qa-1.png", label: "教师端 · 课程管理" },
+  { src: "/qa/qa-2.png", label: "教师端 · 上传建库" },
+  { src: "/qa/qa-3.png", label: "教师端 · 学情分析" },
+  { src: "/qa/qa-4.png", label: "学生端 · 课程问答" },
+  { src: "/qa/qa-5.png", label: "学生端 · 错题库" },
+]
+
 const workbenchSlides: CarouselSlide[] = [
   { src: "/workbench/wb-1.jpg", label: "侧边菜单 · 8 大模块" },
   { src: "/workbench/wb-2.jpg", label: "记账 · 收支与流水" },
@@ -11,36 +19,51 @@ const workbenchSlides: CarouselSlide[] = [
   { src: "/workbench/wb-7.jpg", label: "复盘 · 任务完成率" },
 ]
 
+type Project = {
+  title: string
+  description: string
+  details: string[]
+  stack: string
+  image: string
+  carousel: CarouselSlide[]
+  frame?: "desktop" | "mobile"
+  address?: string
+  href: string
+  linkText: string
+}
+
 export function PortfolioSection() {
-  const projects = [
+  const projects: Project[] = [
     {
       title: "学生知识问答系统｜RAG 课程知识库",
       description:
-        "面向教学场景的问答产品：教师上传 PPT/Word/PDF 建课程知识库，学生提问获得带原文出处的可信回答，教师看板反向驱动教学。",
+        "面向教师自有课件的双端答疑工具：学生端模型只基于课件作答、答案附出处，未覆盖则拒答；教师端看高频问题与资料缺口，反向支撑教学。",
       details: [
-        "产品差异化：教师端「高频问题看板」用于补课、「知识库缺口清单」用于补资料，两者分开呈现、动作不同。",
-        "学生侧设计：以帮助学生快速定位课件内容、辅助期末复习为出发点，回答附原文出处可点原文、三态反馈形成数据闭环。",
-        "功能落地：离线/在线双模式（本地 TF-IDF 兜底，配置 API 后切真实 LLM 与语义向量）、多课程隔离、老师/学生双角色、错题库与多用户并发。",
+        "需求来源：自有课件在搜题软件与通用大模型中查不到或答错；竞品缺教师端统计，遂定「学生带出处提问 + 教师看学情」双端定位。",
+        "需求取舍：区分「没听懂」与「未覆盖」，教师端聚焦高频问题看板 + 资料缺口清单；先跑通主干、砍掉排行榜，明确「附出处作答、未覆盖拒答」。",
+        "AI 出调研、PRD、流程图、原型说明、RAG 需求 5 份初稿，我删改定稿并把关取舍与迭代；按我定的标准完成 50 项主流程核对后交付原型。",
       ],
       stack: "Streamlit · RAG · 混合检索 · DeepSeek · 硅基流动 bge-m3",
-      // 待用户上传项目截图后，把下方路径改为 /项目截图文件名.png
-      image: "/placeholder.svg",
-      carousel: null,
+      image: "",
+      carousel: qaSlides,
+      frame: "desktop",
+      address: "localhost:8501 · 课程问答助手",
       href: "https://github.com/MirrorWang22/student-knowledge-qa",
       linkText: "查看 GitHub 源码",
     },
     {
-      title: "个人工作台 PWA｜手机优先的极简管理平台",
+      title: "吉伊工作台｜面向手机端的个人记录与复盘工具",
       description:
-        "面向手机场景的极简 PWA，左侧抽屉式目录，覆盖计划、记账、求职、阅读、健康、饮食、灵感、复盘 8 个模块，支持多端数据同步。",
+        "面向手机端的个人记录与复盘工具：手机优先、极简、支持云同步，8 个模块覆盖计划、记账、健康、阅读等日常记录。",
       details: [
-        "需求取舍：坚持极简、手机优先，砍掉花哨功能只保留高频刚需；项目并入求职模块，侧栏精简为 8 项。",
-        "功能设计：计划按天存储+未完成红点、阅读页接入微信读书划线金句每日轮换+专注计时器、复盘页只做任务完成率图表。",
-        "数据与登录决策：从 localStorage 升级到云服务实现多端同步；登录历经微信扫码、邮箱，最终定为手机号验证码。",
+        "需求与优先级：按「先跑通核心流程、降低录入成本」收敛成 8 个模块；砍掉论文可视化等低频功能，换成每日内容自动推送，登录定为手机号验证码。",
+        "AI 协同：按「敲定需求 → 可运行版本 → 真机测试 → 即时调整」闭环推进，我负责需求判断、取舍与验收；据真机反馈把抽屉导航改为菜单页 + 全屏详情，侧栏收窄至 1/3。",
+        "验收与结果：8 个核心模块、打卡日历、复盘图表、专注计时全部跑通，以 PWA 上线，可直接安装到手机桌面。",
       ],
       stack: "PWA · 云端同步 · 手机号登录 · 微信读书 Skill",
       image: "",
       carousel: workbenchSlides,
+      frame: "mobile",
       href: "https://github.com/MirrorWang22/chiikawa-workbench",
       linkText: "查看 GitHub 源码",
     },
@@ -98,9 +121,18 @@ export function PortfolioSection() {
                 </a>
               </div>
 
-              <div className="project-image-stage relative min-h-[480px] overflow-hidden border-t-[3px] border-black sm:min-h-[350px] md:min-h-[480px] md:border-t-0 md:border-l-[3px]">
+              <div
+                className={`relative min-h-[480px] overflow-hidden border-t-[3px] border-black sm:min-h-[350px] md:min-h-[480px] md:border-t-0 ${
+                  project.frame ? "bg-white" : "project-image-stage md:border-l-[3px]"
+                }`}
+              >
                 {project.carousel ? (
-                  <ProjectCarousel slides={project.carousel} />
+                  <ProjectCarousel
+                    slides={project.carousel}
+                    title={project.title.split("｜")[0]}
+                    frame={project.frame}
+                    address={project.address}
+                  />
                 ) : (
                   <Image
                     src={project.image || "/placeholder.svg"}
