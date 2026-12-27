@@ -29,6 +29,12 @@ export default function RootLayout({
       <body className={`${onest.variable} min-w-0 font-sans antialiased`}>
         <a href="#main-content" className="skip-link">跳到主要内容</a>
         {children}
+        {/* Cloudflare Web Analytics */}
+        <script
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "048b068036604b45b387e154a9405f04", "spa": true}'
+        />
       </body>
     </html>
   )
